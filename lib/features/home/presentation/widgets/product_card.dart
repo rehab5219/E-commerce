@@ -5,13 +5,19 @@ import 'package:flutter/material.dart';
 class ProductCard extends StatelessWidget {
   const ProductCard({super.key, required this.product});
   final Products product;
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.push(context, MaterialPageRoute(builder: (context) {
-          return ProductDetails(product: product);
-        }));
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) {
+              return ProductDetails(product: product);
+            },
+          ),
+        );
       },
       child: Container(
         padding: EdgeInsets.all(2),
@@ -33,10 +39,7 @@ class ProductCard extends StatelessWidget {
           children: [
             SizedBox(
               height: 120,
-              child: Image.network(
-                product.thumbnail,
-                fit: BoxFit.cover,
-              ),
+              child: Image.network(product.thumbnail, fit: BoxFit.cover),
             ),
             Text(
               product.title,
@@ -47,19 +50,20 @@ class ProductCard extends StatelessWidget {
             SizedBox(height: 5),
             Row(
               children: [
-                Text(
-                  "${product.price}\$",
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.green,
+                Flexible(
+                  child: Text(
+                    "${product.price}\$",
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.green,
+                    ),
                   ),
                 ),
-                Spacer(),
-                IconButton(
-                  onPressed: () {},
-                  icon: Icon(Icons.star, color: Colors.amber),
-                ),
+                const Spacer(),
+                const Icon(Icons.star, color: Colors.amber, size: 18),
+                const SizedBox(width: 2),
                 Text(
                   product.rating.toString(),
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),

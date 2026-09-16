@@ -1,6 +1,6 @@
-import 'package:e_commerce/features/cart/manager/cubit/cart_cubit.dart';
 import 'package:e_commerce/features/cart/model/cart_item.dart';
-import 'package:e_commerce/features/cart/presentation/cart_screen.dart';
+import 'package:e_commerce/features/cart/presentation/cubit/cart_cubit.dart';
+import 'package:e_commerce/features/cart/presentation/pages/cart_screen.dart';
 import 'package:e_commerce/features/home/data/models/products/products.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,8 +56,7 @@ class ProductDetails extends StatelessWidget {
                       itemProductId: product.id,
                       itemProductName: product.title,
                       itemProductImage: product.thumbnail,
-                      itemProductPrice:
-                          product.price.toString(),
+                      itemProductPrice: product.price,
                     ),
                   );
 
@@ -69,10 +68,7 @@ class ProductDetails extends StatelessWidget {
                   );
                   Navigator.push(
                     context,
-                    MaterialPageRoute(
-                      builder:
-                          (context) => CartScreen(),
-                    ),
+                    MaterialPageRoute(builder: (context) => CartScreen()),
                   );
                 },
                 style: ElevatedButton.styleFrom(

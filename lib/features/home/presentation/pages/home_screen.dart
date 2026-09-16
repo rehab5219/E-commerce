@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:e_commerce/features/home/data/networking/local_status_codes.dart';
-import 'package:e_commerce/features/home/presentation/cubit/cubit/products_cubit.dart';
+import 'package:e_commerce/core/networking/local_status_codes.dart';
+
+import 'package:e_commerce/features/home/presentation/cubit/products_cubit.dart';
 import 'package:e_commerce/features/home/presentation/widgets/product_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -42,8 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemCount: state.products.length,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  childAspectRatio:
-                      0.7, 
+                  childAspectRatio: 0.7,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
                 ),

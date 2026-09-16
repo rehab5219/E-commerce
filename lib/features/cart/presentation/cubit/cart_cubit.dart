@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:e_commerce/features/cart/model/cart_item.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter/material.dart';
 
 part 'cart_state.dart';
 
@@ -18,6 +18,7 @@ class CartCubit extends Cubit<CartState> {
       emit(CartError('Failed to add item to cart: $e'));
     }
   }
+
   void removeItemFromCart(CartItem item) {
     emit(CartLoading());
     try {

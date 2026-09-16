@@ -1,26 +1,31 @@
-import 'package:dio/dio.dart';
+import 'package:e_commerce/core/networking/api_error_handler.dart';
+import 'package:e_commerce/core/networking/api_result.dart';
 import 'package:e_commerce/features/home/data/models/products/products.dart';
-import 'package:e_commerce/features/home/data/networking/api_error_handler.dart';
-import 'package:e_commerce/features/home/data/networking/api_result.dart';
 import 'package:e_commerce/features/home/data/web_service/product_web_service.dart';
 
 class HomeRepo {
   final ProductWebService service;
-  HomeRepo({required this.service});
 
-   Future<ApiResult> getProducts() async {
+  HomeRepo(this.service);
+
+  Future<ApiResult<List<Products>>> getProducts() async {
     try {
-      final Response? response = await service.getProductsResponse();
-      final dynamic data = response?.data;
-      List<Products> products = [];
-      if (data != null && data["products"] != null) {
-        for (var product in data["products"]) {
-          products.add(Products.fromJson(product));
-        }
+      final response = await service.getProductsResponse();
+
+      final data = response?.data;
+
+      if (data == null) {
+        return ApiError(ApiErrorHandler.handle(Exception('No data found')));
       }
-      return ApiSuccess(data: products);
+
+      final List productsJson = data['products'];
+
+      final products =
+          productsJson.map((product) => Products.fromJson(product)).toList();
+
+      return ApiSuccess(products);
     } catch (e) {
-      return ApiError(error: ApiErrorHandler.handle(e));
+      return ApiError(ApiErrorHandler.handle(e));
     }
   }
 }
