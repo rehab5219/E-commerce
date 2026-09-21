@@ -32,16 +32,12 @@ class AuthRepo {
         endpoint: AppEndpoints.login,
         params: user.toJson(),
       );
-      print('Login response: ${response.statusCode} - ${response.data}');
       if (response.statusCode == 200) {
         return UserModel.fromJson(response.data);
       } else {
         return null;
       }
-    } on DioException catch (e) {
-      print(
-        'Login DioException: ${e.response?.statusCode} - ${e.response?.data}',
-      );
+    } on DioException catch (_) {
       return null;
     }
   }

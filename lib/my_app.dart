@@ -1,4 +1,5 @@
-import 'package:e_commerce/features/auth/presentation/pages/login_page.dart';
+import 'package:e_commerce/core/router/routes.dart';
+import 'package:e_commerce/core/services/local_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:e_commerce/core/router/app_router.dart';
@@ -10,6 +11,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLoggedIn = AppLocalStorage.getToken() != null;
     return MultiBlocProvider(
       providers: [
         BlocProvider<CartCubit>(create: (context) => CartCubit()),
@@ -19,9 +21,8 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'E-Commerce App',
 
+        initialRoute: isLoggedIn ? Routes.home : Routes.login,
         onGenerateRoute: AppRouter().onGenerateRoute,
-
-        home: const LoginPage(),
       ),
     );
   }

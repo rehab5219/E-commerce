@@ -40,6 +40,11 @@ class _LoginPageState extends State<LoginPage> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Login successful')),
                   );
+                  Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    Routes.home,
+                    (route) => false,
+                  );
                 }
 
                 if (state is AuthErrorState) {
@@ -131,7 +136,8 @@ class _LoginPageState extends State<LoginPage> {
                                   : () {
                                     if (formKey.currentState!.validate()) {
                                       context.read<AuthCubit>().login(
-                                        email: usernameController.text.trim(),
+                                        username:
+                                            usernameController.text.trim(),
                                         password:
                                             passwordController.text.trim(),
                                       );

@@ -1,9 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:e_commerce/core/services/local_storage.dart';
 
 class DioProvider {
   static Dio _dio = Dio();
 
-  static init() {
+  static void init() {
     _dio = Dio(BaseOptions(baseUrl: 'https://dummyjson.com/'));
   }
 
@@ -12,10 +13,16 @@ class DioProvider {
     Map<String, dynamic>? params,
     Map<String, dynamic>? headers,
   }) async {
+    final token = AppLocalStorage.getToken();
     return await _dio.get(
       endpoint,
       queryParameters: params,
-      options: Options(headers: headers),
+      options: Options(
+        headers: {
+          if (token != null) 'Authorization': 'Bearer $token',
+          ...?headers,
+        },
+      ),
     );
   }
 
@@ -24,34 +31,16 @@ class DioProvider {
     Map<String, dynamic>? params,
     Map<String, dynamic>? headers,
   }) async {
+    final token = AppLocalStorage.getToken();
     return await _dio.post(
       endpoint,
       data: params,
-      options: Options(headers: headers),
-    );
-  }
-
-  static Future<Response> update({
-    required String endpoint,
-    Map<String, dynamic>? params,
-    Map<String, dynamic>? headers,
-  }) async {
-    return await _dio.put(
-      endpoint,
-      data: params,
-      options: Options(headers: headers),
-    );
-  }
-
-  static Future<Response> delete({
-    required String endpoint,
-    Map<String, dynamic>? params,
-    Map<String, dynamic>? headers,
-  }) async {
-    return await _dio.delete(
-      endpoint,
-      data: params,
-      options: Options(headers: headers),
+      options: Options(
+        headers: {
+          if (token != null) 'Authorization': 'Bearer $token',
+          ...?headers,
+        },
+      ),
     );
   }
 }

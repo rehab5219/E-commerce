@@ -1,26 +1,31 @@
 class UserModel {
-  String? name;
+  int? id;
   String? username;
   String? email;
   String? password;
+  String? accessToken;
+  String? refreshToken;
 
-  UserModel({this.name, this.username, this.email, this.password});
+  UserModel({
+    this.id,
+    this.username,
+    this.email,
+    this.password,
+    this.accessToken,
+    this.refreshToken,
+  });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      name: json['name'],
+      id: json['id'],
       username: json['username'],
       email: json['email'],
-      password: json['password'],
+      accessToken: json['accessToken'],
+      refreshToken: json['refreshToken'],
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'username': username,
-      'email': email,
-      'password': password,
-    };
+    return {'username': username, 'password': password};
   }
 }
