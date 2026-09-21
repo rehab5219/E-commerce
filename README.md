@@ -43,7 +43,8 @@ lib/
 
 ### Prerequisites
 
-- Flutter SDK (version X.X.X or higher)
+-Flutter SDK (version 3.24.3 or higher)
+
 - Dart SDK
 
 ### Installation
